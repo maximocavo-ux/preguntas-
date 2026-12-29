@@ -1,0 +1,27 @@
+# Entornos y secretos
+.env
+.env.*
+!.env.example
+
+# Dependencias y builds (Next.js / Node)
+node_modules/
+.next/
+out/
+dist/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Sistema / IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Claude Code
+.claude/
+
+#text
+actual-diaria.txt
