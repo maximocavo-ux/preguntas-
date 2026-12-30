@@ -41,11 +41,12 @@ Juego de trivia con registro y login de usuarios.
 7. AWS (avisar costos antes de cada servicio)
 
 ## Dónde vamos (actualizar al cerrar cada sesión)
-- Etapa 0 en curso.
-- Hecho: alcance y diseño de la partida definidos; venv creado en `.venv` y activado; función `inicio_proyecto` agregada a `~/.zshrc` (entra a la carpeta, activa el venv y abre Claude) y verificada con `type`; el estudiante la va a probar en una terminal nueva.
-- Conceptos vistos: entorno virtual, `&&` vs `;`, `cat`, `.zshrc`, funciones en zsh, `source`, `type`.
-- Pendiente, en este orden: (1) preguntarle cómo le fue con `inicio_proyecto`; (2) Pregunta 7: ¿`.venv` va a GitHub y por qué?; (3) `git init` (`git init` y `git branch -M main` ya fueron indicados, falta confirmar que los corrió); (4) crear `.gitignore`; (5) primer commit y subir a GitHub.
-- Estudiante: tiende a pegar el comando en lugar del resultado; pedirle siempre la salida de la terminal. Si dice "ni idea", pasar a la siguiente pista. Aún no corrimos el hook `SessionStart`: se configura en la etapa 2 (pytest).
+- Etapa 0 completa. Etapa 1 en curso.
+- Hecho: repo en GitHub con `.gitignore`; `preguntas.py` con 8 preguntas (lista de diccionarios), sorteo sin repetidas por `id`, funciones `obtener_respuesta_correcta` y `sortear_pregunta`; FastAPI instalado, `requirements.txt`; `main.py` con `GET /` probado en el navegador y en `/docs`.
+- Conceptos vistos: `git add`/`commit`/`push`, listas, diccionarios, `random`, `len`, `while`, `in`, funciones, `return`, alcance de variables, `pip`, `pip freeze`, request/response, decorador de ruta.
+- Próximo paso: `GET /pregunta`. (1) Pregunta abierta: ¿qué pasa al hacer `from preguntas import sortear_pregunta` si `preguntas.py` tiene el bucle del juego suelto?; (2) crear la ruta; (3) no enviar `respuesta` al cliente.
+- Después: `POST` para responder; categorías en una rama `categorias` con Pull Request.
+- Estudiante: a veces pega el comando o el código en lugar de la salida; en una terminal nueva hay que activar el venv (`(.venv)` no se escribe). Aún no corrimos el hook `SessionStart`: se configura en la etapa 2 (pytest).
 - Teoría acumulada: archivo `actual-diaria.txt` (se actualiza con la skill `/actual-diaria`).
 
 ## Notas
