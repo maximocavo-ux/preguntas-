@@ -1,5 +1,14 @@
 import random
 
+def obtener_respuesta_correcta(pregunta):
+    return (pregunta["opciones"][pregunta["respuesta"]])
+
+def sortear_pregunta(preguntas, repetidas):
+    numero = random.randint(0, len(preguntas)-1)
+    while preguntas[numero]["id"] in repetidas:
+        numero = random.randint(0, len(preguntas)-1)
+    return preguntas[numero]
+
 preguntas = [
     {
         "id": 1,
@@ -59,11 +68,9 @@ repetidas = []
 
 
 while len(repetidas) < 8:
-    numero = random.randint(0, len(preguntas)-1)
+    pregunta = sortear_pregunta(preguntas, repetidas)
 
-    while preguntas[numero]["id"] in repetidas:        numero = random.randint(0, len(preguntas)-1)
-
-    repetidas.append(numero+1)
-    print (preguntas[numero]["pregunta"])
-    print (preguntas[numero]["opciones"][preguntas[numero]["respuesta"]])
+    repetidas.append(pregunta["id"])
+    print (pregunta["pregunta"])
+    print(obtener_respuesta_correcta(pregunta))
 
