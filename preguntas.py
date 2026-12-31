@@ -61,16 +61,3 @@ preguntas = [
 ]
 
 
-repetidas = []
-
-
-
-
-
-while len(repetidas) < 8:
-    pregunta = sortear_pregunta(preguntas, repetidas)
-
-    repetidas.append(pregunta["id"])
-    print (pregunta["pregunta"])
-    print(obtener_respuesta_correcta(pregunta))
-
