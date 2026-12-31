@@ -88,3 +88,11 @@ def buscar_pregunta(preguntas, id_buscado):
     for pregunta in preguntas:
         if pregunta["id"] == id_buscado:
             return pregunta
+
+def separar_por_categoria(preguntas,categoria_elegida):
+    preguntas_separadas = []
+    for pregunta in preguntas:
+        if pregunta["categoria"] == categoria_elegida:
+            preguntas_separadas.append(pregunta)
+
+    return preguntas_separadas 
