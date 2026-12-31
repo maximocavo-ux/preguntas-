@@ -96,3 +96,18 @@ def separar_por_categoria(preguntas,categoria_elegida):
             preguntas_separadas.append(pregunta)
 
     return preguntas_separadas 
+
+def obtener_categorias(preguntas):
+    categorias_del_juego = []
+    for pregunta in preguntas:
+        if pregunta["categoria"] not in categorias_del_juego:
+            categorias_del_juego.append(pregunta["categoria"])
+    return categorias_del_juego
+
+def sortear_categoria(categorias_del_juego, categorias_jugadas):
+    categoria_por_jugar = random.choice(categorias_del_juego)
+    while categoria_por_jugar in categorias_jugadas:
+        categoria_por_jugar = random.choice(categorias_del_juego)
+    return categoria_por_jugar
+
+
