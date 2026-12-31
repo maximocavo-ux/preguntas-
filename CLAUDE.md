@@ -42,14 +42,13 @@ Juego de trivia con registro y login de usuarios.
 
 ## Dónde vamos (actualizar al cerrar cada sesión)
 - Etapa 0 completa. Etapa 1 en curso.
-- Hecho: repo en GitHub con `.gitignore`; `preguntas.py` con 8 preguntas (lista de diccionarios), sorteo sin repetidas por `id`, funciones `obtener_respuesta_correcta` y `sortear_pregunta`; FastAPI instalado, `requirements.txt`; `main.py` con `GET /` probado en el navegador y en `/docs`.
-- Hecho (31/12/2026): se quitó el bucle suelto de `preguntas.py`; `GET /pregunta` sin exponer `respuesta` (commiteado y pusheado); `buscar_pregunta`; modelo `RespuestaJugador` y `POST /respuesta`, que ya busca la pregunta por id y funciona en `/docs`.
-- Conceptos vistos: `git add`/`commit`/`push`, listas, diccionarios, `random`, `len`, `while`, `for`, `in`, funciones, `return`, `None`, parámetros, alcance de variables, `import`, `pip`, `pip freeze`, request/response, GET/POST, decorador de ruta, códigos 200/404/422/500, modelo de Pydantic.
-- Próximo paso en `corregir_respuesta` (hoy devuelve la pregunta entera, con la respuesta: provisorio): (1) comparar `pregunta["respuesta"]` con `datos.respuesta_elegida` y devolver solo si acertó; (2) 404 con `HTTPException` si el id no existe.
-- Pendiente: commit de `main.py` y `preguntas.py` (verificar con `git status`).
-- Después: categorías en una rama `categorias` con Pull Request.
-- Estudiante: a veces pega el comando o el código en lugar de la salida; suele faltar guardar (`Cmd + S`) antes de probar; en una terminal nueva hay que activar el venv (`(.venv)` no se escribe). Le cuesta: parámetros (nombre vs. tipo, dónde se definen) y de dónde sale cada dato; ayudan las tablas y las analogías. Aún no corrimos el hook `SessionStart`: se configura en la etapa 2 (pytest).
-- Teoría acumulada: archivo `actual-diaria.txt` (se actualiza con la skill `/actual-diaria`).
+- Hecho: repo en GitHub con `.gitignore`; FastAPI y `requirements.txt`; función de shell `inicio_fast` (levanta uvicorn).
+- Hecho (31/12/2026): `GET /pregunta` sortea categoría y después pregunta, sin exponer `respuesta`; `POST /respuesta` devuelve `{"respuesta_correcta": bool}` y 404 si el id no existe; en `preguntas.py`, `separar_por_categoria`, `obtener_categorias` y `sortear_categoria`; 64 preguntas (8 categorías x 8). PRs #1 y #2 mergeados.
+- Conceptos vistos: ver `actual-diaria.txt`.
+- Próximo paso: la partida de 8 rondas (en una rama nueva). Diseño ya razonado: cada partida tiene un id propio (no el del usuario) y recuerda categorías jugadas, preguntas jugadas, puntaje, pregunta actual (para que no responda otra ni dos veces) y momento del envío. La ronda sale de `len` de las categorías jugadas.
+- Pregunta abierta para arrancar: ¿qué estructura de Python usaría para la ficha de una partida?
+- Después: puntaje, tiempo límite y bonus por rapidez.
+- Estudiante: a veces pega el comando o el código en lugar de la salida; suele faltar guardar (`Cmd + S`) antes de probar; en una terminal nueva hay que activar el venv. Le cuesta: parámetros (nombre vs. tipo, definición vs. llamada) y de dónde sale cada dato; ayudan las tablas, las analogías y los ejemplos con otro tema, de a una cosa por vez. Pregunta mucho el porqué y el rendimiento. Aún no corrimos el hook `SessionStart`: se configura en la etapa 2 (pytest).
 
 ## Notas
 - La carpeta del proyecto tiene un espacio (`proyecto 1`): en la terminal, las rutas van entre comillas.
