@@ -12,51 +12,74 @@ def sortear_pregunta(preguntas, repetidas):
 preguntas = [
     {
         "id": 1,
+        "categoria": "ciencia",
         "pregunta": "Cual es el 5to planeta del sistema solar?",
         "opciones": ["Marte", "Jupiter", "Venus", "Saturno"],
         "respuesta": 1
     },
     {
         "id": 2,
+        "categoria": "ciencia",
+
         "pregunta": "Cual es el planeta mas cercano al Sol?",
         "opciones": ["Mercurio", "Venus", "Tierra", "Marte"],
         "respuesta": 0
     },
     {
         "id": 3,
+        "categoria": "ciencia",
         "pregunta": "Que planeta es conocido por sus grandes anillos visibles?",
         "opciones": ["Urano", "Neptuno", "Saturno", "Jupiter"],
         "respuesta": 2
     },
     {
         "id": 4,
+        "categoria": "ciencia",
         "pregunta": "Cual es el planeta mas grande del sistema solar?",
         "opciones": ["Tierra", "Saturno", "Neptuno", "Jupiter"],
         "respuesta": 3
     },
     {
         "id": 5,
+        "categoria": "ciencia",
         "pregunta": "Que planeta es conocido como el planeta rojo?",
         "opciones": ["Venus", "Marte", "Mercurio", "Urano"],
         "respuesta": 1
     },
     {
         "id": 6,
+        "categoria": "ciencia",
         "pregunta": "Cual es el planeta mas lejano del Sol en el sistema solar?",
         "opciones": ["Urano", "Saturno", "Neptuno", "Marte"],
         "respuesta": 2
     },
     {
         "id": 7,
+        "categoria": "ciencia",
         "pregunta": "Cual es el satelite natural de la Tierra?",
         "opciones": ["Fobos", "Titan", "La Luna", "Europa"],
         "respuesta": 2
     },
     {
         "id": 8,
+        "categoria": "ciencia",
         "pregunta": "Cual es el planeta mas caliente del sistema solar?",
         "opciones": ["Mercurio", "Venus", "Marte", "Jupiter"],
         "respuesta": 1
+    },
+    {
+        "id": 9,
+        "categoria": "matematicas",
+        "pregunta": "Cual es la raiz cuadrada de 144?",
+        "opciones": ["11", "12", "14", "16"],
+        "respuesta": 1
+    },
+    {
+        "id": 10,
+        "categoria": "matematicas",
+        "pregunta": "Si un triangulo tiene dos angulos de 60 grados, cuanto mide el tercero?",
+        "opciones": ["45 grados", "90 grados", "60 grados", "30 grados"],
+        "respuesta": 2
     }
 ]
 
