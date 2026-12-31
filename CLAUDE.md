@@ -43,10 +43,12 @@ Juego de trivia con registro y login de usuarios.
 ## Dónde vamos (actualizar al cerrar cada sesión)
 - Etapa 0 completa. Etapa 1 en curso.
 - Hecho: repo en GitHub con `.gitignore`; `preguntas.py` con 8 preguntas (lista de diccionarios), sorteo sin repetidas por `id`, funciones `obtener_respuesta_correcta` y `sortear_pregunta`; FastAPI instalado, `requirements.txt`; `main.py` con `GET /` probado en el navegador y en `/docs`.
-- Conceptos vistos: `git add`/`commit`/`push`, listas, diccionarios, `random`, `len`, `while`, `in`, funciones, `return`, alcance de variables, `pip`, `pip freeze`, request/response, decorador de ruta.
-- Próximo paso: `GET /pregunta`. (1) Pregunta abierta: ¿qué pasa al hacer `from preguntas import sortear_pregunta` si `preguntas.py` tiene el bucle del juego suelto?; (2) crear la ruta; (3) no enviar `respuesta` al cliente.
-- Después: `POST` para responder; categorías en una rama `categorias` con Pull Request.
-- Estudiante: a veces pega el comando o el código en lugar de la salida; en una terminal nueva hay que activar el venv (`(.venv)` no se escribe). Aún no corrimos el hook `SessionStart`: se configura en la etapa 2 (pytest).
+- Hecho (31/12/2026): se quitó el bucle suelto de `preguntas.py`; `GET /pregunta` sin exponer `respuesta` (commiteado y pusheado); `buscar_pregunta`; modelo `RespuestaJugador` y `POST /respuesta`, que ya busca la pregunta por id y funciona en `/docs`.
+- Conceptos vistos: `git add`/`commit`/`push`, listas, diccionarios, `random`, `len`, `while`, `for`, `in`, funciones, `return`, `None`, parámetros, alcance de variables, `import`, `pip`, `pip freeze`, request/response, GET/POST, decorador de ruta, códigos 200/404/422/500, modelo de Pydantic.
+- Próximo paso en `corregir_respuesta` (hoy devuelve la pregunta entera, con la respuesta: provisorio): (1) comparar `pregunta["respuesta"]` con `datos.respuesta_elegida` y devolver solo si acertó; (2) 404 con `HTTPException` si el id no existe.
+- Pendiente: commit de `main.py` y `preguntas.py` (verificar con `git status`).
+- Después: categorías en una rama `categorias` con Pull Request.
+- Estudiante: a veces pega el comando o el código en lugar de la salida; suele faltar guardar (`Cmd + S`) antes de probar; en una terminal nueva hay que activar el venv (`(.venv)` no se escribe). Le cuesta: parámetros (nombre vs. tipo, dónde se definen) y de dónde sale cada dato; ayudan las tablas y las analogías. Aún no corrimos el hook `SessionStart`: se configura en la etapa 2 (pytest).
 - Teoría acumulada: archivo `actual-diaria.txt` (se actualiza con la skill `/actual-diaria`).
 
 ## Notas

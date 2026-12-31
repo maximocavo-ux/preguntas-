@@ -61,3 +61,7 @@ preguntas = [
 ]
 
 
+def buscar_pregunta(preguntas, id_buscado):
+    for pregunta in preguntas:
+        if pregunta["id"] == id_buscado:
+            return pregunta
