@@ -1,4 +1,4 @@
-from preguntas import sortear_pregunta, preguntas, buscar_pregunta
+from preguntas import sortear_pregunta, preguntas, buscar_pregunta, separar_por_categoria, obtener_categorias, sortear_categoria
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
@@ -10,7 +10,12 @@ async def root():
 
 @app.get("/pregunta")
 async def obtener_pregunta():
-    pregunta_elegida = sortear_pregunta(preguntas,[])
+
+    categorias_del_juego = obtener_categorias(preguntas)
+    categoria_elegida = sortear_categoria(categorias_del_juego,[])
+    preguntas_separadas = separar_por_categoria(preguntas, categoria_elegida)
+    pregunta_elegida = sortear_pregunta(preguntas_separadas,[])
+
     return {
         "id": pregunta_elegida["id"],
         "pregunta": pregunta_elegida["pregunta"],
@@ -30,5 +35,5 @@ async def corregir_respuesta(datos: RespuestaJugador):
 
     return{"respuesta_correcta": datos.respuesta_elegida == pregunta["respuesta"]}
 
-    
+
 
