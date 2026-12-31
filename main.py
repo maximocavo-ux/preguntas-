@@ -1,5 +1,5 @@
 from preguntas import sortear_pregunta, preguntas, buscar_pregunta
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
 app = FastAPI()
@@ -24,7 +24,11 @@ class RespuestaJugador(BaseModel):
 @app.post("/respuesta")
 async def corregir_respuesta(datos: RespuestaJugador):
     pregunta = buscar_pregunta(preguntas ,datos.id_pregunta)
-    return pregunta
+
+    if pregunta is None:
+        raise HTTPException(status_code=404, detail="Pregunta no encontrada")
+
+    return{"respuesta_correcta": datos.respuesta_elegida == pregunta["respuesta"]}
 
     
 
